@@ -20,6 +20,7 @@ authorization, email notifications, auditing, and soft deletes.
     - [Run with Docker (recommended)](#run-with-docker-recommended)
     - [Run without docker](#run-without-docker)
   - [Local development with docker](#local-development-with-docker)
+  - [External Authentication](#external-authentication)
   - [Testing](#testing)
   - [Project structure](#project-structure)
   - [Development tooling](#development-tooling)
@@ -150,6 +151,21 @@ docker compose up --build
     ```bash
     docker compose down -v
     ```
+
+## External Authentication
+
+External sign-in (Google, Facebook, GitHub, Microsoft, Discord) requires credentials from each provider. Replace the placeholders in `src/Web/appsettings.json` under `Authentication`:
+
+- `CLIENT_ID` and `CLIENT_SECRET` for Google, GitHub, Microsoft, and Discord (`ClientId` / `ClientSecret`).
+- `APP_ID` and `APP_SECRET` for Facebook (`AppId` / `AppSecret`).
+
+OAuth documentation for each provider:
+
+- [Google](https://developers.google.com/identity/protocols/oauth2/web-server)
+- [Facebook](https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow)
+- [GitHub](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
+- [Microsoft](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow)
+- [Discord](https://discord.com/developers/docs/topics/oauth2)
 
 ## Testing
 
